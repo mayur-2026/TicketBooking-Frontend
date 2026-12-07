@@ -113,6 +113,7 @@ export interface BookingRecord {
   id: string;
   reference: string;
   userId: string;
+  showId: string;
   eventId: string;
   eventTitle: string;
   eventImage: string;
