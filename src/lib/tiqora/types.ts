@@ -90,7 +90,6 @@ export interface InventoryHold {
   status: "ACTIVE" | "EXPIRED" | "RELEASED" | "CONVERTED";
   expiresAt: string;
   price: PriceBreakdown;
-  demo: boolean;
 }
 
 export interface UserProfile {
@@ -106,7 +105,7 @@ export interface TicketRecord {
   id: string;
   qrToken: string;
   label: string;
-  status: "valid" | "cancelled" | "used" | "preview";
+  status: "valid" | "cancelled" | "used";
 }
 
 export interface BookingRecord {
@@ -126,11 +125,10 @@ export interface BookingRecord {
   seatLabels: string[];
   ticketLines: Array<{ name: string; quantity: number; unitPrice: number }>;
   price: PriceBreakdown;
-  status: "demo" | "confirmed" | "cancelled" | "completed" | "refunded";
-  paymentStatus: "not_connected" | "pending" | "paid" | "failed" | "refunded";
+  status: "confirmed" | "cancelled" | "completed" | "refunded";
+  paymentStatus: "pending" | "paid" | "failed" | "refunded";
   tickets: TicketRecord[];
   createdAt: string;
-  demo: boolean;
 }
 
 export interface DashboardSummary {
@@ -154,22 +152,25 @@ export interface HoldRequest {
 }
 
 export interface RegistrationInput {
-  displayName: string;
   email: string;
-  phone: string;
   password: string;
 }
 
-export interface RazorpayOrder {
-  keyId: string;
-  orderId: string;
+export type RegisterResult =
+  | { status: "authenticated"; user: UserProfile }
+  | { status: "confirmation_required"; email: string; message: string };
+
+export interface StripeCheckoutSession {
+  sessionId: string;
+  checkoutUrl: string;
+  publishableKey: string;
   amount: number;
   currency: string;
   bookingId: string;
 }
 
 export interface TiqoraApi {
-  mode: "demo" | "production";
+  readonly mode: "live";
   events: {
     list: (filters?: AdminFilters & { category?: string }) => Promise<EventListing[]>;
     get: (eventId: string) => Promise<EventListing>;
@@ -190,38 +191,42 @@ export interface TiqoraApi {
     release: (holdId: string) => Promise<void>;
   };
   auth: {
+    setAccessToken: (token: string | null) => void;
     currentUser: () => Promise<UserProfile | null>;
-    sendOtp: (phone: string) => Promise<{ expiresInSeconds: number; demoCode?: string }>;
-    verifyOtp: (phone: string, otp: string, displayName?: string) => Promise<UserProfile>;
+    login: (email: string, password: string) => Promise<UserProfile>;
+    register: (input: RegistrationInput) => Promise<RegisterResult>;
+    logout: () => Promise<void>;
+  };
+  adminAuth: {
+    setAccessToken: (token: string | null) => void;
+    currentUser: () => Promise<UserProfile | null>;
     login: (email: string, password: string) => Promise<UserProfile>;
     register: (input: RegistrationInput) => Promise<UserProfile>;
-    signInDemo: (role: "CUSTOMER" | "ADMIN") => Promise<UserProfile>;
     logout: () => Promise<void>;
   };
   bookings: {
     list: () => Promise<BookingRecord[]>;
     get: (bookingId: string) => Promise<BookingRecord>;
     cancel: (bookingId: string) => Promise<BookingRecord>;
-    completeDemo: (holdId: string) => Promise<BookingRecord>;
   };
   payments: {
-    createOrder: (holdId: string) => Promise<RazorpayOrder>;
-    verify: (input: {
-      bookingId: string;
-      razorpayOrderId: string;
-      razorpayPaymentId: string;
-      razorpaySignature: string;
-    }) => Promise<BookingRecord>;
+    createSession: (holdId: string) => Promise<StripeCheckoutSession>;
+    verify: (input: { bookingId: string; sessionId: string }) => Promise<BookingRecord>;
   };
   admin: {
     dashboard: (filters?: AdminFilters) => Promise<DashboardSummary>;
     events: () => Promise<EventListing[]>;
-    saveEvent: (event: Partial<EventListing> & Pick<EventListing, "title" | "category" | "city">) => Promise<EventListing>;
+    saveEvent: (
+      event: Partial<EventListing> & Pick<EventListing, "title" | "category" | "city">,
+    ) => Promise<EventListing>;
     venues: () => Promise<Venue[]>;
     saveVenue: (venue: Partial<Venue> & Pick<Venue, "name" | "city">) => Promise<Venue>;
     shows: () => Promise<Show[]>;
-    saveShow: (show: Partial<Show> & Pick<Show, "eventId" | "venueId" | "date" | "startTime">) => Promise<Show>;
+    saveShow: (
+      show: Partial<Show> & Pick<Show, "eventId" | "venueId" | "date" | "startTime">,
+    ) => Promise<Show>;
     bookings: (filters?: AdminFilters) => Promise<BookingRecord[]>;
+    cancelBooking: (bookingId: string) => Promise<BookingRecord>;
     reports: (filters?: AdminFilters) => Promise<DashboardSummary>;
   };
 }

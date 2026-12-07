@@ -10,33 +10,328 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as ConcertsRouteImport } from './routes/concerts'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ExploreRouteImport } from './routes/explore'
+import { Route as HelpRouteImport } from './routes/help'
+import { Route as MoviesRouteImport } from './routes/movies'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as UserRouteImport } from './routes/user'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminBookingsRouteImport } from './routes/admin.bookings'
+import { Route as AdminEventsRouteImport } from './routes/admin.events'
+import { Route as AdminReportsRouteImport } from './routes/admin.reports'
+import { Route as AdminShowsRouteImport } from './routes/admin.shows'
+import { Route as AdminVenuesRouteImport } from './routes/admin.venues'
+import { Route as BookingsIndexRouteImport } from './routes/bookings.index'
+import { Route as BookingsBookingIdRouteImport } from './routes/bookings.$bookingId'
+import { Route as CheckoutHoldIdRouteImport } from './routes/checkout.$holdId'
+import { Route as EventsIndexRouteImport } from './routes/events/index'
+import { Route as EventsEventIdRouteImport } from './routes/events/$eventId'
+import { Route as ShowsIndexRouteImport } from './routes/shows.index'
+import { Route as ShowsShowIdSelectRouteImport } from './routes/shows.$showId.select'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConcertsRoute = ConcertsRouteImport.update({
+  id: '/concerts',
+  path: '/concerts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExploreRoute = ExploreRouteImport.update({
+  id: '/explore',
+  path: '/explore',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HelpRoute = HelpRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MoviesRoute = MoviesRouteImport.update({
+  id: '/movies',
+  path: '/movies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UserRoute = UserRouteImport.update({
+  id: '/user',
+  path: '/user',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminBookingsRoute = AdminBookingsRouteImport.update({
+  id: '/bookings',
+  path: '/bookings',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminEventsRoute = AdminEventsRouteImport.update({
+  id: '/events',
+  path: '/events',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminReportsRoute = AdminReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminShowsRoute = AdminShowsRouteImport.update({
+  id: '/shows',
+  path: '/shows',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminVenuesRoute = AdminVenuesRouteImport.update({
+  id: '/venues',
+  path: '/venues',
+  getParentRoute: () => AdminRoute,
+} as any)
+const BookingsIndexRoute = BookingsIndexRouteImport.update({
+  id: '/bookings/',
+  path: '/bookings/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookingsBookingIdRoute = BookingsBookingIdRouteImport.update({
+  id: '/bookings/$bookingId',
+  path: '/bookings/$bookingId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutHoldIdRoute = CheckoutHoldIdRouteImport.update({
+  id: '/checkout/$holdId',
+  path: '/checkout/$holdId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventsIndexRoute = EventsIndexRouteImport.update({
+  id: '/events/',
+  path: '/events/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventsEventIdRoute = EventsEventIdRouteImport.update({
+  id: '/events/$eventId',
+  path: '/events/$eventId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShowsIndexRoute = ShowsIndexRouteImport.update({
+  id: '/shows/',
+  path: '/shows/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShowsShowIdSelectRoute = ShowsShowIdSelectRouteImport.update({
+  id: '/shows/$showId/select',
+  path: '/shows/$showId/select',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/concerts': typeof ConcertsRoute
+  '/contact': typeof ContactRoute
+  '/explore': typeof ExploreRoute
+  '/help': typeof HelpRoute
+  '/movies': typeof MoviesRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
+  '/user': typeof UserRoute
+  '/admin/bookings': typeof AdminBookingsRoute
+  '/admin/events': typeof AdminEventsRoute
+  '/admin/reports': typeof AdminReportsRoute
+  '/admin/shows': typeof AdminShowsRoute
+  '/admin/venues': typeof AdminVenuesRoute
+  '/bookings/$bookingId': typeof BookingsBookingIdRoute
+  '/checkout/$holdId': typeof CheckoutHoldIdRoute
+  '/events/$eventId': typeof EventsEventIdRoute
+  '/admin/': typeof AdminIndexRoute
+  '/bookings/': typeof BookingsIndexRoute
+  '/events/': typeof EventsIndexRoute
+  '/shows/': typeof ShowsIndexRoute
+  '/shows/$showId/select': typeof ShowsShowIdSelectRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/concerts': typeof ConcertsRoute
+  '/contact': typeof ContactRoute
+  '/explore': typeof ExploreRoute
+  '/help': typeof HelpRoute
+  '/movies': typeof MoviesRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
+  '/user': typeof UserRoute
+  '/admin/bookings': typeof AdminBookingsRoute
+  '/admin/events': typeof AdminEventsRoute
+  '/admin/reports': typeof AdminReportsRoute
+  '/admin/shows': typeof AdminShowsRoute
+  '/admin/venues': typeof AdminVenuesRoute
+  '/bookings/$bookingId': typeof BookingsBookingIdRoute
+  '/checkout/$holdId': typeof CheckoutHoldIdRoute
+  '/events/$eventId': typeof EventsEventIdRoute
+  '/admin': typeof AdminIndexRoute
+  '/bookings': typeof BookingsIndexRoute
+  '/events': typeof EventsIndexRoute
+  '/shows': typeof ShowsIndexRoute
+  '/shows/$showId/select': typeof ShowsShowIdSelectRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/concerts': typeof ConcertsRoute
+  '/contact': typeof ContactRoute
+  '/explore': typeof ExploreRoute
+  '/help': typeof HelpRoute
+  '/movies': typeof MoviesRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
+  '/user': typeof UserRoute
+  '/admin/bookings': typeof AdminBookingsRoute
+  '/admin/events': typeof AdminEventsRoute
+  '/admin/reports': typeof AdminReportsRoute
+  '/admin/shows': typeof AdminShowsRoute
+  '/admin/venues': typeof AdminVenuesRoute
+  '/bookings/$bookingId': typeof BookingsBookingIdRoute
+  '/checkout/$holdId': typeof CheckoutHoldIdRoute
+  '/events/$eventId': typeof EventsEventIdRoute
+  '/admin/': typeof AdminIndexRoute
+  '/bookings/': typeof BookingsIndexRoute
+  '/events/': typeof EventsIndexRoute
+  '/shows/': typeof ShowsIndexRoute
+  '/shows/$showId/select': typeof ShowsShowIdSelectRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/admin'
+    | '/concerts'
+    | '/contact'
+    | '/explore'
+    | '/help'
+    | '/movies'
+    | '/privacy'
+    | '/terms'
+    | '/user'
+    | '/admin/bookings'
+    | '/admin/events'
+    | '/admin/reports'
+    | '/admin/shows'
+    | '/admin/venues'
+    | '/bookings/$bookingId'
+    | '/checkout/$holdId'
+    | '/events/$eventId'
+    | '/admin/'
+    | '/bookings/'
+    | '/events/'
+    | '/shows/'
+    | '/shows/$showId/select'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/concerts'
+    | '/contact'
+    | '/explore'
+    | '/help'
+    | '/movies'
+    | '/privacy'
+    | '/terms'
+    | '/user'
+    | '/admin/bookings'
+    | '/admin/events'
+    | '/admin/reports'
+    | '/admin/shows'
+    | '/admin/venues'
+    | '/bookings/$bookingId'
+    | '/checkout/$holdId'
+    | '/events/$eventId'
+    | '/admin'
+    | '/bookings'
+    | '/events'
+    | '/shows'
+    | '/shows/$showId/select'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/admin'
+    | '/concerts'
+    | '/contact'
+    | '/explore'
+    | '/help'
+    | '/movies'
+    | '/privacy'
+    | '/terms'
+    | '/user'
+    | '/admin/bookings'
+    | '/admin/events'
+    | '/admin/reports'
+    | '/admin/shows'
+    | '/admin/venues'
+    | '/bookings/$bookingId'
+    | '/checkout/$holdId'
+    | '/events/$eventId'
+    | '/admin/'
+    | '/bookings/'
+    | '/events/'
+    | '/shows/'
+    | '/shows/$showId/select'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  AdminRoute: typeof AdminRouteWithChildren
+  ConcertsRoute: typeof ConcertsRoute
+  ContactRoute: typeof ContactRoute
+  ExploreRoute: typeof ExploreRoute
+  HelpRoute: typeof HelpRoute
+  MoviesRoute: typeof MoviesRoute
+  PrivacyRoute: typeof PrivacyRoute
+  TermsRoute: typeof TermsRoute
+  UserRoute: typeof UserRoute
+  BookingsBookingIdRoute: typeof BookingsBookingIdRoute
+  CheckoutHoldIdRoute: typeof CheckoutHoldIdRoute
+  EventsEventIdRoute: typeof EventsEventIdRoute
+  BookingsIndexRoute: typeof BookingsIndexRoute
+  EventsIndexRoute: typeof EventsIndexRoute
+  ShowsIndexRoute: typeof ShowsIndexRoute
+  ShowsShowIdSelectRoute: typeof ShowsShowIdSelectRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +343,209 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/concerts': {
+      id: '/concerts'
+      path: '/concerts'
+      fullPath: '/concerts'
+      preLoaderRoute: typeof ConcertsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/explore': {
+      id: '/explore'
+      path: '/explore'
+      fullPath: '/explore'
+      preLoaderRoute: typeof ExploreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/help': {
+      id: '/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof HelpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/movies': {
+      id: '/movies'
+      path: '/movies'
+      fullPath: '/movies'
+      preLoaderRoute: typeof MoviesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/user': {
+      id: '/user'
+      path: '/user'
+      fullPath: '/user'
+      preLoaderRoute: typeof UserRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/bookings': {
+      id: '/admin/bookings'
+      path: '/bookings'
+      fullPath: '/admin/bookings'
+      preLoaderRoute: typeof AdminBookingsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/events': {
+      id: '/admin/events'
+      path: '/events'
+      fullPath: '/admin/events'
+      preLoaderRoute: typeof AdminEventsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/reports': {
+      id: '/admin/reports'
+      path: '/reports'
+      fullPath: '/admin/reports'
+      preLoaderRoute: typeof AdminReportsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/shows': {
+      id: '/admin/shows'
+      path: '/shows'
+      fullPath: '/admin/shows'
+      preLoaderRoute: typeof AdminShowsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/venues': {
+      id: '/admin/venues'
+      path: '/venues'
+      fullPath: '/admin/venues'
+      preLoaderRoute: typeof AdminVenuesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/bookings/': {
+      id: '/bookings/'
+      path: '/bookings'
+      fullPath: '/bookings/'
+      preLoaderRoute: typeof BookingsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bookings/$bookingId': {
+      id: '/bookings/$bookingId'
+      path: '/bookings/$bookingId'
+      fullPath: '/bookings/$bookingId'
+      preLoaderRoute: typeof BookingsBookingIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout/$holdId': {
+      id: '/checkout/$holdId'
+      path: '/checkout/$holdId'
+      fullPath: '/checkout/$holdId'
+      preLoaderRoute: typeof CheckoutHoldIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/events/': {
+      id: '/events/'
+      path: '/events'
+      fullPath: '/events/'
+      preLoaderRoute: typeof EventsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/events/$eventId': {
+      id: '/events/$eventId'
+      path: '/events/$eventId'
+      fullPath: '/events/$eventId'
+      preLoaderRoute: typeof EventsEventIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shows/': {
+      id: '/shows/'
+      path: '/shows'
+      fullPath: '/shows/'
+      preLoaderRoute: typeof ShowsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shows/$showId/select': {
+      id: '/shows/$showId/select'
+      path: '/shows/$showId/select'
+      fullPath: '/shows/$showId/select'
+      preLoaderRoute: typeof ShowsShowIdSelectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AdminRouteChildren {
+  AdminBookingsRoute: typeof AdminBookingsRoute
+  AdminEventsRoute: typeof AdminEventsRoute
+  AdminReportsRoute: typeof AdminReportsRoute
+  AdminShowsRoute: typeof AdminShowsRoute
+  AdminVenuesRoute: typeof AdminVenuesRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminBookingsRoute: AdminBookingsRoute,
+  AdminEventsRoute: AdminEventsRoute,
+  AdminReportsRoute: AdminReportsRoute,
+  AdminShowsRoute: AdminShowsRoute,
+  AdminVenuesRoute: AdminVenuesRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  AdminRoute: AdminRouteWithChildren,
+  ConcertsRoute: ConcertsRoute,
+  ContactRoute: ContactRoute,
+  ExploreRoute: ExploreRoute,
+  HelpRoute: HelpRoute,
+  MoviesRoute: MoviesRoute,
+  PrivacyRoute: PrivacyRoute,
+  TermsRoute: TermsRoute,
+  UserRoute: UserRoute,
+  BookingsBookingIdRoute: BookingsBookingIdRoute,
+  CheckoutHoldIdRoute: CheckoutHoldIdRoute,
+  EventsEventIdRoute: EventsEventIdRoute,
+  BookingsIndexRoute: BookingsIndexRoute,
+  EventsIndexRoute: EventsIndexRoute,
+  ShowsIndexRoute: ShowsIndexRoute,
+  ShowsShowIdSelectRoute: ShowsShowIdSelectRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
