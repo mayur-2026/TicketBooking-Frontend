@@ -23,6 +23,8 @@ const API_BASE_URL =
 export const TIQORA_UNAUTHORIZED_EVENT = "tiqora:unauthorized";
 export const TIQORA_ADMIN_UNAUTHORIZED_EVENT = "tiqora:admin-unauthorized";
 export const ADMIN_SESSION_STORAGE_KEY = "tiqora-admin-session-v1";
+const CUSTOMER_SESSION_HINT_KEY = "tiqora-customer-session-hint-v1";
+const ADMIN_SESSION_HINT_KEY = "tiqora-admin-session-hint-v1";
 
 export class TiqoraApiError extends Error {
   readonly status: number;
@@ -97,6 +99,25 @@ function saveStoredAdminToken(token: string | null): void {
   }
 }
 
+function readSessionFlag(key: string): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return window.localStorage.getItem(key) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function writeSessionFlag(key: string, active: boolean): void {
+  if (typeof window === "undefined") return;
+  try {
+    if (active) window.localStorage.setItem(key, "1");
+    else window.localStorage.removeItem(key);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
 export function createTiqoraApi(): TiqoraApi {
   let customerAccessToken: string | null = null;
   let adminAccessToken: string | null = readStoredAdminToken();
@@ -144,11 +165,13 @@ export function createTiqoraApi(): TiqoraApi {
       });
       if (!res.ok) {
         customerAccessToken = null;
+        writeSessionFlag(CUSTOMER_SESSION_HINT_KEY, false);
         return false;
       }
       const data = (await res.json()) as { accessToken?: string; access_token?: string };
       const next = data.accessToken ?? data.access_token ?? null;
       customerAccessToken = next;
+      writeSessionFlag(CUSTOMER_SESSION_HINT_KEY, Boolean(next));
       return Boolean(next);
     } catch {
       return false;
@@ -163,11 +186,13 @@ export function createTiqoraApi(): TiqoraApi {
       });
       if (!res.ok) {
         setAdminToken(null);
+        writeSessionFlag(ADMIN_SESSION_HINT_KEY, false);
         return false;
       }
       const data = (await res.json()) as { accessToken?: string; access_token?: string };
       const next = data.accessToken ?? data.access_token ?? null;
       setAdminToken(next);
+      writeSessionFlag(ADMIN_SESSION_HINT_KEY, Boolean(next));
       return Boolean(next);
     } catch {
       return false;
@@ -271,6 +296,7 @@ export function createTiqoraApi(): TiqoraApi {
     user: UserProfile;
   }): UserProfile {
     customerAccessToken = result.accessToken ?? result.access_token ?? null;
+    writeSessionFlag(CUSTOMER_SESSION_HINT_KEY, Boolean(customerAccessToken));
     return result.user;
   }
 
@@ -279,7 +305,9 @@ export function createTiqoraApi(): TiqoraApi {
     access_token?: string;
     user: UserProfile;
   }): UserProfile {
-    setAdminToken(result.accessToken ?? result.access_token ?? null);
+    const token = result.accessToken ?? result.access_token ?? null;
+    setAdminToken(token);
+    writeSessionFlag(ADMIN_SESSION_HINT_KEY, Boolean(token));
     return result.user;
   }
 
@@ -340,6 +368,14 @@ export function createTiqoraApi(): TiqoraApi {
           }
         }
 
+        if (!customerAccessToken) {
+          if (!readSessionFlag(CUSTOMER_SESSION_HINT_KEY)) {
+            return null;
+          }
+          const refreshed = await tryRefreshCustomerSession();
+          if (!refreshed) return null;
+        }
+
         try {
           const profile = await requestCustomer<UserProfile>("/api/v1/auth/me", undefined, false);
           return profile.role === "CUSTOMER" ? profile : null;
@@ -352,6 +388,7 @@ export function createTiqoraApi(): TiqoraApi {
             return profile.role === "CUSTOMER" ? profile : null;
           } catch {
             customerAccessToken = null;
+            writeSessionFlag(CUSTOMER_SESSION_HINT_KEY, false);
             return null;
           }
         }
@@ -432,15 +469,20 @@ export function createTiqoraApi(): TiqoraApi {
           await requestCustomer<void>("/api/v1/auth/logout", { method: "POST" });
         } finally {
           customerAccessToken = null;
+          writeSessionFlag(CUSTOMER_SESSION_HINT_KEY, false);
         }
       },
     },
     adminAuth: {
       setAccessToken: (token) => {
         setAdminToken(token);
+        writeSessionFlag(ADMIN_SESSION_HINT_KEY, Boolean(token));
       },
       currentUser: async () => {
         if (!resolveAdminToken()) {
+          if (!readSessionFlag(ADMIN_SESSION_HINT_KEY)) {
+            return null;
+          }
           const refreshed = await tryRefreshAdminSession();
           if (!refreshed) return null;
         }
@@ -449,6 +491,7 @@ export function createTiqoraApi(): TiqoraApi {
         } catch (error) {
           if (error instanceof TiqoraApiError && (error.status === 401 || error.status === 403)) {
             setAdminToken(null);
+            writeSessionFlag(ADMIN_SESSION_HINT_KEY, false);
             return null;
           }
           throw error;
@@ -486,6 +529,7 @@ export function createTiqoraApi(): TiqoraApi {
           await requestAdmin<void>("/api/v1/admin/auth/logout", { method: "POST" }, false);
         } finally {
           setAdminToken(null);
+          writeSessionFlag(ADMIN_SESSION_HINT_KEY, false);
         }
       },
     },

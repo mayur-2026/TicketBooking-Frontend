@@ -294,4 +294,21 @@ describe("Tiqora email & password auth and booking flows", () => {
     );
     expect(fetchMock.mock.calls[1]?.[0]).toContain("/api/v1/venues?city=Austin");
   });
+
+  it("skips unauthenticated /auth/me and /refresh calls when no prior session exists", async () => {
+    vi.doMock("@/lib/tiqora/supabase", () => ({
+      getSupabaseClient: () => null,
+      isSupabaseAuthEnabled: () => false,
+    }));
+
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse({ detail: "Unexpected" }, 500));
+    vi.stubGlobal("fetch", fetchMock);
+
+    const { createTiqoraApi } = await import("@/lib/tiqora/api");
+    const api = createTiqoraApi();
+
+    expect(await api.auth.currentUser()).toBeNull();
+    expect(await api.adminAuth.currentUser()).toBeNull();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
 });
